@@ -2776,7 +2776,7 @@ Matrix System::Dt ( Matrix MatrixA ) {
     for ( int i = 0 ; i < MatrixA.rows () ; i++ )
         for ( int j = 0 ; j < MatrixA.cols () ;j++ )
             aux ( i , j ) = dt ( MatrixA.get_matrix() ( i , j ) );
-    return ( "d" + MatrixA.get_name () , aux.get_matrix () );
+    return Matrix ( "d" + MatrixA.get_name () , aux );
 
 }
 
