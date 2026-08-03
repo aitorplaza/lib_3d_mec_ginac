@@ -1504,8 +1504,7 @@ Base * System::get_Base ( string name ) {
         if ( b == NULL) throw 1;
         else return b;
     } catch (int e) {
-		string("ERR - The base ") + name + string("does not exist");
-        //outError ( "ERR - The Base does not exist" );
+        outError ( (string("ERR - The base ") + name + string(" does not exist")).c_str() );
         return NULL;
     }
 }
