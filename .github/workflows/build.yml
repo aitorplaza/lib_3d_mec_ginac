@@ -1,0 +1,35 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout lib_3d_mec_ginac
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            g++ \
+            cmake \
+            pkg-config \
+            libginac-dev \
+            libcln-dev \
+            libgsl-dev \
+            libblas-dev \
+            liblapack-dev
+
+      - name: Configure and build
+        run: |
+          cmake -S . -B build -DCMAKE_INSTALL_PREFIX="${{ runner.temp }}/install"
+          cmake --build build -j"$(nproc)"
+          cmake --install build
