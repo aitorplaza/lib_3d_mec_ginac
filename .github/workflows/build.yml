@@ -26,7 +26,8 @@ jobs:
             libcln-dev \
             libgsl-dev \
             libblas-dev \
-            liblapack-dev
+            liblapack-dev \
+            libgl1-mesa-dev
 
       - name: Configure and build
         run: |
